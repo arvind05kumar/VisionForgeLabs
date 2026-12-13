@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { AboutPage } from './components/AboutPage';
 import { ApertureThesisSection } from './components/ApertureThesisSection';
 import { CaseStudiesRoad } from './components/CaseStudiesRoad';
 import { ContactPage } from './components/ContactPage';
@@ -7,17 +8,20 @@ import { Footer } from './components/Footer';
 import { CustomCursor, FloatingWhatsApp, PageLoader } from './components/GlobalOverlays';
 import { HeroSection } from './components/HeroSection';
 import { ActiveModal, InteractiveModals } from './components/InteractiveModals';
+import { PageRoute } from './components/Navbar';
 import { ServicesSection } from './components/ServicesSection';
 import { SocialReelsSection } from './components/SocialReelsSection';
 import { TeamSection } from './components/TeamSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { WorkAndWalkthrough } from './components/WorkAndWalkthrough';
-
-type PageRoute = 'home' | 'contact';
+import { WorksPage } from './components/WorksPage';
 
 function resolveRoute(): PageRoute {
   const path = window.location.pathname.replace(/\/+$/, '');
-  return path === '/contact' ? 'contact' : 'home';
+  if (path === '/works') return 'works';
+  if (path === '/about') return 'about';
+  if (path === '/contact') return 'contact';
+  return 'home';
 }
 
 export default function App() {
@@ -30,13 +34,17 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigateToContact = useCallback(() => {
-    if (window.location.pathname !== '/contact') {
-      window.history.pushState({}, '', '/contact');
+  const navigateRoute = useCallback((nextRoute: Exclude<PageRoute, 'home'>, urlPath: string) => {
+    if (window.location.pathname !== urlPath) {
+      window.history.pushState({}, '', urlPath);
     }
-    setRoute('contact');
+    setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const navigateToWorks = useCallback(() => navigateRoute('works', '/works'), [navigateRoute]);
+  const navigateToAbout = useCallback(() => navigateRoute('about', '/about'), [navigateRoute]);
+  const navigateToContact = useCallback(() => navigateRoute('contact', '/contact'), [navigateRoute]);
 
   const navigateToHome = useCallback((sectionId?: string) => {
     const targetUrl = sectionId && sectionId !== 'top' ? `/#${sectionId}` : '/';
@@ -64,17 +72,51 @@ export default function App() {
       <FloatingWhatsApp onBookClick={openBooking} />
 
       <main>
-        {route === 'contact' ? (
-          <ContactPage onNavigateHome={navigateToHome} onBookClick={openBooking} />
+        {route === 'works' ? (
+          <WorksPage
+            onNavigateHome={navigateToHome}
+            onNavigateWorks={navigateToWorks}
+            onNavigateAbout={navigateToAbout}
+            onNavigateContact={navigateToContact}
+            onBookClick={openBooking}
+            onSelectPortfolio={(selected) => setModal({ type: 'portfolio', selected })}
+            onSelectCase={(item) => setModal({ type: 'case', item })}
+          />
+        ) : route === 'about' ? (
+          <AboutPage
+            onNavigateHome={navigateToHome}
+            onNavigateWorks={navigateToWorks}
+            onNavigateAbout={navigateToAbout}
+            onNavigateContact={navigateToContact}
+            onBookClick={openBooking}
+            onOpenGallery={() => setModal({ type: 'gallery' })}
+          />
+        ) : route === 'contact' ? (
+          <ContactPage
+            onNavigateHome={navigateToHome}
+            onNavigateWorks={navigateToWorks}
+            onNavigateAbout={navigateToAbout}
+            onNavigateContact={navigateToContact}
+            onBookClick={openBooking}
+          />
         ) : (
           <>
-            <HeroSection onBookClick={openBooking} onNavigateContact={navigateToContact} />
+            <HeroSection
+              onBookClick={openBooking}
+              onNavigateHome={navigateToHome}
+              onNavigateWorks={navigateToWorks}
+              onNavigateAbout={navigateToAbout}
+              onNavigateContact={navigateToContact}
+            />
 
             <ApertureThesisSection />
 
             <SocialReelsSection onSelectReel={(item) => setModal({ type: 'reel', item })} />
 
-            <WorkAndWalkthrough onOpenPortfolio={(selected) => setModal({ type: 'portfolio', selected })} />
+            <WorkAndWalkthrough
+              onOpenPortfolio={(selected) => setModal({ type: 'portfolio', selected })}
+              onExploreAllWorks={navigateToWorks}
+            />
 
             <CaseStudiesRoad
               onSelectCase={(item) => setModal({ type: 'case', item })}
@@ -94,8 +136,9 @@ export default function App() {
 
       <Footer
         onBookClick={openBooking}
-        onOpenPortfolio={() => setModal({ type: 'portfolio' })}
         onNavigateHome={navigateToHome}
+        onNavigateWorks={navigateToWorks}
+        onNavigateAbout={navigateToAbout}
         onNavigateContact={navigateToContact}
       />
 

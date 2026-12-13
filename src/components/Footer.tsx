@@ -4,15 +4,17 @@ import { BrandLogo, InstagramIcon, WhatsAppIcon } from './Icons';
 
 interface FooterProps {
   onBookClick: () => void;
-  onOpenPortfolio: () => void;
   onNavigateHome: (sectionId?: string) => void;
+  onNavigateWorks: () => void;
+  onNavigateAbout: () => void;
   onNavigateContact: () => void;
 }
 
 export function Footer({
   onBookClick,
-  onOpenPortfolio,
   onNavigateHome,
+  onNavigateWorks,
+  onNavigateAbout,
   onNavigateContact,
 }: FooterProps) {
   const { ref, shown } = useScrollReveal();
@@ -96,15 +98,15 @@ export function Footer({
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 15, fontWeight: 600 }}>
                 <a
-                  href="/#work"
+                  href="/works"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateHome('work');
+                    onNavigateWorks();
                   }}
                   className="fd-nl"
                   style={{ width: 'fit-content' }}
                 >
-                  Portfolio
+                  Works
                 </a>
                 <a
                   href="/#cases"
@@ -118,24 +120,27 @@ export function Footer({
                   Case Studies
                 </a>
                 <a
-                  href="/#team"
+                  href="/about"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateHome('team');
+                    onNavigateAbout();
                   }}
                   className="fd-nl"
                   style={{ width: 'fit-content' }}
                 >
-                  Our Team
+                  About Us
                 </a>
-                <button
-                  type="button"
-                  onClick={onOpenPortfolio}
+                <a
+                  href="/#what-we-do"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateHome('what-we-do');
+                  }}
                   className="fd-nl"
-                  style={{ background: 'transparent', border: 'none', padding: 0, textAlign: 'left', fontSize: 15, fontWeight: 600, width: 'fit-content' }}
+                  style={{ width: 'fit-content' }}
                 >
-                  All Work
-                </button>
+                  Tools
+                </a>
               </div>
             </div>
 

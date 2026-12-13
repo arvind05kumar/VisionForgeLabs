@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import { BrandLogo, InstagramIcon, SparkleIcon, WhatsAppIcon } from './Icons';
+import { InstagramIcon, SparkleIcon, WhatsAppIcon } from './Icons';
+import { Navbar } from './Navbar';
 
 interface ContactPageProps {
   onNavigateHome: (sectionId?: string) => void;
+  onNavigateWorks: () => void;
+  onNavigateAbout: () => void;
+  onNavigateContact: () => void;
   onBookClick: () => void;
 }
 
@@ -14,7 +18,13 @@ const SERVICE_OPTIONS = [
   'Full 0-to-1 Sprint',
 ];
 
-export function ContactPage({ onNavigateHome, onBookClick }: ContactPageProps) {
+export function ContactPage({
+  onNavigateHome,
+  onNavigateWorks,
+  onNavigateAbout,
+  onNavigateContact,
+  onBookClick,
+}: ContactPageProps) {
   const [selectedServices, setSelectedServices] = useState<string[]>(['Website / Storefront']);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -38,66 +48,14 @@ export function ContactPage({ onNavigateHome, onBookClick }: ContactPageProps) {
 
   return (
     <div className="fd-contact-page">
-      {/* Shared Top Navbar */}
-      <header className="fd-header" style={{ opacity: 1, transform: 'none', animation: 'none' }}>
-        <button
-          type="button"
-          onClick={() => onNavigateHome('top')}
-          className="fd-brand-logo"
-          aria-label="Vision Forge Labs Home"
-          style={{ background: 'transparent', border: 'none', padding: 0 }}
-        >
-          <BrandLogo height={48} />
-        </button>
-
-        <nav className="fd-nav" aria-label="Main navigation">
-          <button type="button" onClick={() => onNavigateHome('work')} className="fd-nl fd-nav-btn">
-            Portfolio
-          </button>
-          <button type="button" onClick={() => onNavigateHome('cases')} className="fd-nl fd-nav-btn">
-            Case Study
-          </button>
-          <button type="button" onClick={() => onNavigateHome('team')} className="fd-nl fd-nav-btn">
-            Team
-          </button>
-          <button type="button" onClick={() => onNavigateHome('what-we-do')} className="fd-nl fd-nav-btn">
-            Tools
-          </button>
-        </nav>
-
-        <div className="fd-header-right">
-          <span
-            className="fd-contact-nav-pill"
-            style={{
-              fontSize: 14,
-              fontWeight: 700,
-              color: 'var(--green-ink)',
-              background: '#E6F2FF',
-              border: '1px solid #B5D7FA',
-              padding: '6px 14px',
-              borderRadius: 999,
-              whiteSpace: 'nowrap',
-            }}
-          >
-            Contact
-          </span>
-          <button
-            type="button"
-            onClick={onBookClick}
-            className="fd-btn fd-btn-green fd-header-cta"
-          >
-            Book a call
-          </button>
-          <button
-            type="button"
-            className="fd-mobile-toggle"
-            onClick={() => onNavigateHome('top')}
-            aria-label="Back to Home"
-          >
-            ←
-          </button>
-        </div>
-      </header>
+      <Navbar
+        currentRoute="contact"
+        onNavigateHome={onNavigateHome}
+        onNavigateWorks={onNavigateWorks}
+        onNavigateAbout={onNavigateAbout}
+        onNavigateContact={onNavigateContact}
+        onBookClick={onBookClick}
+      />
 
       {/* Contact Hero Header */}
       <section className="fd-contact-hero">

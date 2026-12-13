@@ -6,13 +6,17 @@ import { PortfolioMockup } from './VisualArt';
 
 interface WorkAndWalkthroughProps {
   onOpenPortfolio: (item?: PortfolioItem) => void;
+  onExploreAllWorks: () => void;
 }
 
 // Triple the list so the 3D coverflow loops seamlessly in both directions
 const LOOP_ITEMS = [...PORTFOLIO_ITEMS, ...PORTFOLIO_ITEMS, ...PORTFOLIO_ITEMS];
 const BASE_LEN = PORTFOLIO_ITEMS.length;
 
-export function WorkAndWalkthrough({ onOpenPortfolio }: WorkAndWalkthroughProps) {
+export function WorkAndWalkthrough({
+  onOpenPortfolio,
+  onExploreAllWorks,
+}: WorkAndWalkthroughProps) {
   const { ref: workRef, shown: workShown } = useScrollReveal();
   const { ref: watchRef, shown: watchShown } = useScrollReveal();
 
@@ -334,11 +338,11 @@ export function WorkAndWalkthrough({ onOpenPortfolio }: WorkAndWalkthroughProps)
 
           <button
             type="button"
-            onClick={() => onOpenPortfolio()}
+            onClick={onExploreAllWorks}
             className="fd-btn fd-btn-white"
             style={{ minHeight: 54, padding: '0 26px', fontSize: 15.5, marginTop: 6 }}
           >
-            Explore the full portfolio →
+            Explore all works →
           </button>
         </div>
       </section>

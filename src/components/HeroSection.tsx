@@ -1,16 +1,23 @@
-import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import React from 'react';
 import { CLIENT_BRANDS } from '../data/agencyData';
-import { BrandLogo, ClientBrandWordmark, SparkleIcon } from './Icons';
+import { ClientBrandWordmark, SparkleIcon } from './Icons';
+import { Navbar } from './Navbar';
 
 interface HeroSectionProps {
   onBookClick: () => void;
+  onNavigateHome: (sectionId?: string) => void;
+  onNavigateWorks: () => void;
+  onNavigateAbout: () => void;
   onNavigateContact: () => void;
 }
 
-export function HeroSection({ onBookClick, onNavigateContact }: HeroSectionProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
+export function HeroSection({
+  onBookClick,
+  onNavigateHome,
+  onNavigateWorks,
+  onNavigateAbout,
+  onNavigateContact,
+}: HeroSectionProps) {
   const line1Words = [
     { text: 'BUILD', delay: '1.60s', green: false },
     { text: 'YOUR', delay: '1.68s', green: false },
@@ -26,82 +33,15 @@ export function HeroSection({ onBookClick, onNavigateContact }: HeroSectionProps
 
   return (
     <section id="top" className="fd-hero-sec">
-      {/* Navbar */}
-      <header className="fd-header">
-        <a href="#top" className="fd-brand-logo" aria-label="Vision Forge Labs Home">
-          <BrandLogo height={48} />
-        </a>
-
-        <nav className="fd-nav" aria-label="Main navigation">
-          <a href="#work" className="fd-nl">Portfolio</a>
-          <a href="#cases" className="fd-nl">Case Study</a>
-          <a href="#team" className="fd-nl">Team</a>
-          <a href="#what-we-do" className="fd-nl">Tools</a>
-        </nav>
-
-        <div className="fd-header-right">
-          <a
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateContact();
-            }}
-            className="fd-nl"
-            style={{ fontSize: 15, fontWeight: 500, color: 'var(--ink-2)' }}
-          >
-            Contact
-          </a>
-          <button
-            type="button"
-            onClick={onBookClick}
-            className="fd-btn fd-btn-green fd-header-cta"
-          >
-            Book a call
-          </button>
-          <button
-            type="button"
-            className="fd-mobile-toggle"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-label="Toggle navigation menu"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div
-          style={{
-            maxWidth: 'var(--wrap)',
-            margin: '0 auto 16px',
-            padding: '16px 24px',
-            background: '#FFFFFF',
-            border: '1.5px solid #111111',
-            borderRadius: 22,
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 18,
-            justifyContent: 'center',
-            fontWeight: 600,
-          }}
-        >
-          <a href="#work" onClick={() => setMobileMenuOpen(false)}>Portfolio</a>
-          <a href="#cases" onClick={() => setMobileMenuOpen(false)}>Case Study</a>
-          <a href="#team" onClick={() => setMobileMenuOpen(false)}>Team</a>
-          <a href="#what-we-do" onClick={() => setMobileMenuOpen(false)}>Tools</a>
-          <a
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigateContact();
-            }}
-          >
-            Contact
-          </a>
-        </div>
-      )}
+      <Navbar
+        currentRoute="home"
+        animateEnter
+        onNavigateHome={onNavigateHome}
+        onNavigateWorks={onNavigateWorks}
+        onNavigateAbout={onNavigateAbout}
+        onNavigateContact={onNavigateContact}
+        onBookClick={onBookClick}
+      />
 
       {/* Hero Center Stack */}
       <div className="fd-hero-stack">
