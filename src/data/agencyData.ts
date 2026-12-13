@@ -271,6 +271,79 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   },
 ];
 
+export interface ProcessStage {
+  stopNumber: number;
+  stepLabel: string;
+  title: string;
+  deliverable: string;
+  description: string;
+  quote: string;
+  badgeBg: string;
+}
+
+export const PROCESS_STAGES: ProcessStage[] = [
+  {
+    stopNumber: 1,
+    stepLabel: 'STEP 01 · WEEK 1',
+    title: 'Discover',
+    deliverable: 'Audit & Opportunity Map',
+    description:
+      'We audit your market, competitors, unit economics, and customer friction points to isolate where engineering and brand craft create unfair leverage.',
+    quote: '“Every great launch begins by spotting the hidden leverage.”',
+    badgeBg: '#DCEEFF',
+  },
+  {
+    stopNumber: 2,
+    stepLabel: 'STEP 02 · WEEK 1–2',
+    title: 'Strategize',
+    deliverable: 'System & Growth Blueprint',
+    description:
+      'Information architecture, technical stack selection, funnel messaging, and KPI milestones locked into a transparent build blueprint.',
+    quote: '“Clarity before code cuts months off your roadmap.”',
+    badgeBg: '#EBF5FF',
+  },
+  {
+    stopNumber: 3,
+    stepLabel: 'STEP 03 · WEEK 2–4',
+    title: 'Design',
+    deliverable: 'Interactive Design System',
+    description:
+      'High-contrast editorial typography, custom design tokens, interactive prototypes, and motion choreography reviewed in live Figma sessions.',
+    quote: '“Motion and craft that make visitors stop and trust.”',
+    badgeBg: '#CFE7FF',
+  },
+  {
+    stopNumber: 4,
+    stepLabel: 'STEP 04 · WEEK 4–7',
+    title: 'Build',
+    deliverable: 'Production Web, App & AI',
+    description:
+      'Clean Next.js, mobile, and LLM engineering shipped in weekly staging sprints with automated checks, edge speed, and full IP ownership.',
+    quote: '“Weekly live demos you can click, test, and feel.”',
+    badgeBg: '#E2F0FF',
+  },
+  {
+    stopNumber: 5,
+    stepLabel: 'STEP 05 · WEEK 7–8',
+    title: 'Launch',
+    deliverable: 'QA, Analytics & Go-Live',
+    description:
+      '95+ Lighthouse audits, SEO + AEO schema wiring, telemetry dashboards, and zero-downtime deployment straight into production.',
+    quote: '“Launch night feels calm when every gate is checked.”',
+    badgeBg: '#D4E9FF',
+  },
+  {
+    stopNumber: 6,
+    stepLabel: 'STEP 06 · ONGOING',
+    title: 'Grow',
+    deliverable: 'CRO, ASO & AI Scaling',
+    description:
+      'Post-launch conversion experiments, App Store optimization, AEO citation loops, and rapid iterations that compound real revenue.',
+    quote: '“Shipping is day one—compounding traction is the goal.”',
+    badgeBg: '#E6F2FF',
+  },
+];
+
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
     id: 'c1',
