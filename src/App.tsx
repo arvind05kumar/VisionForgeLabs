@@ -68,7 +68,7 @@ export default function App() {
   return (
     <>
       <PageLoader />
-      <FloatingWhatsApp onBookClick={openBooking} />
+      <FloatingWhatsApp />
 
       <main>
         {route === 'works' ? (

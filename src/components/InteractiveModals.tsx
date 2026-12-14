@@ -8,6 +8,7 @@ import {
   PortfolioItem,
   ReelItem,
   ServiceItem,
+  openMailtoDraft,
 } from '../data/agencyData';
 import { CaseStudyArtwork, CulturePhotoTile, PortfolioMockup } from './VisualArt';
 
@@ -35,6 +36,7 @@ export function InteractiveModals({
   const [founderName, setFounderName] = useState('');
   const [founderEmail, setFounderEmail] = useState('');
   const [projectGoal, setProjectGoal] = useState('Website / Storefront');
+  const [bookedMailtoUrl, setBookedMailtoUrl] = useState('');
   const [booked, setBooked] = useState(false);
 
   const [portfolioFilter, setPortfolioFilter] = useState<'All' | 'Website' | 'App' | 'AI SaaS'>('All');
@@ -43,7 +45,22 @@ export function InteractiveModals({
 
   const closeAndReset = () => {
     setBooked(false);
+    setBookedMailtoUrl('');
     onClose();
+  };
+
+  const handleBookingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = `Google Meet Booking — ${founderName || 'Founder'} (${selectedDay} · ${selectedSlot})`;
+    const mailtoUrl = openMailtoDraft(subject, [
+      `Name: ${founderName}`,
+      `Work Email: ${founderEmail}`,
+      `Preferred Day: ${selectedDay}`,
+      `Preferred Time Slot: ${selectedSlot}`,
+      `Project Focus: ${projectGoal}`,
+    ]);
+    setBookedMailtoUrl(mailtoUrl);
+    setBooked(true);
   };
 
   return (
@@ -106,21 +123,29 @@ export function InteractiveModals({
                   We&apos;ve prepared a Google Meet invite for <strong>{founderName || 'you'}</strong> ({founderEmail || 'your inbox'}) to discuss{' '}
                   <strong>{projectGoal}</strong> with Arvind &amp; Pranay.
                 </p>
-                <button
-                  type="button"
-                  onClick={closeAndReset}
-                  className="fd-btn fd-btn-dark"
-                  style={{ minHeight: 48, padding: '0 22px', marginTop: 18 }}
-                >
-                  Done
-                </button>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
+                  {bookedMailtoUrl && (
+                    <a
+                      href={bookedMailtoUrl}
+                      className="fd-btn fd-btn-green"
+                      style={{ minHeight: 48, padding: '0 22px' }}
+                    >
+                      Open Email Draft →
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={closeAndReset}
+                    className="fd-btn fd-btn-dark"
+                    style={{ minHeight: 48, padding: '0 22px' }}
+                  >
+                    Done
+                  </button>
+                </div>
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setBooked(true);
-                }}
+                onSubmit={handleBookingSubmit}
                 style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 18 }}
               >
                 <div>

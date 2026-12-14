@@ -1,4 +1,5 @@
 import React from 'react';
+import { CONTACT_INFO } from '../data/agencyData';
 import { useScrollReveal } from '../hooks/useReveal';
 import { BrandLogo, InstagramIcon, WhatsAppIcon } from './Icons';
 
@@ -41,11 +42,11 @@ export function Footer({
             </div>
 
             <div style={{ marginTop: 22, display: 'flex', flexDirection: 'column', gap: 8, color: 'var(--ink-2)', fontSize: 15, fontWeight: 600 }}>
-              <a href="mailto:partnerships@visionforgelabs.com" className="fd-nl" style={{ width: 'fit-content' }}>
-                partnerships@visionforgelabs.com
+              <a href={`mailto:${CONTACT_INFO.email}`} className="fd-nl" style={{ width: 'fit-content' }}>
+                {CONTACT_INFO.email}
               </a>
-              <a href="tel:+919876543210" className="fd-nl" style={{ width: 'fit-content' }}>
-                +91 98765 43210
+              <a href={CONTACT_INFO.phoneHref} className="fd-nl" style={{ width: 'fit-content' }}>
+                {CONTACT_INFO.phoneDisplay}
               </a>
             </div>
 
@@ -69,9 +70,10 @@ export function Footer({
               >
                 <InstagramIcon size={20} color="#0B1930" />
               </a>
-              <button
-                type="button"
-                onClick={onBookClick}
+              <a
+                href={CONTACT_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Vision Forge Labs WhatsApp"
                 className="fd-hs"
                 style={{
@@ -86,7 +88,7 @@ export function Footer({
                 }}
               >
                 <WhatsAppIcon size={20} color="#0B1930" />
-              </button>
+              </a>
             </div>
           </div>
 
@@ -190,7 +192,7 @@ export function Footer({
                 >
                   Book a call
                 </button>
-                <a href="mailto:partnerships@visionforgelabs.com" className="fd-nl" style={{ width: 'fit-content' }}>
+                <a href={`mailto:${CONTACT_INFO.email}`} className="fd-nl" style={{ width: 'fit-content' }}>
                   Email us
                 </a>
                 <a

@@ -1,3 +1,18 @@
+export const CONTACT_INFO = {
+  email: 'hello@visionforgelabs.in',
+  phoneDisplay: '+91 95013 03799',
+  phoneHref: 'tel:+919501303799',
+  whatsappUrl: 'https://wa.me/919501303799',
+} as const;
+
+/** Builds a pre-filled mailto: URL targeting hello@visionforgelabs.in and triggers it. */
+export function openMailtoDraft(subject: string, lines: string[]): string {
+  const body = lines.join('\n');
+  const mailtoUrl = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoUrl;
+  return mailtoUrl;
+}
+
 export interface ReelItem {
   id: string;
   number: string;
@@ -196,6 +211,33 @@ export const REELS_DATA: ReelItem[] = [
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
+    id: 'p7',
+    name: 'Prasad Studio',
+    category: 'Wedding Photography & Films',
+    tag: 'Website',
+    barLabel: 'prasadstudio.visionforgelabs.in',
+    caption: 'Prasad Studio — Cinematic wedding storytelling built for “Aapki Shaadi, Hamari Kahani”.',
+    ctaLabel: 'Visit live preview ↗',
+    palette: ['#18130B', '#D9B65C', '#F8F4EC'],
+    metrics: 'Wedding showcase · Date & WhatsApp booking',
+    image: '/images/project7.jpg',
+    liveUrl: 'https://prasadstudio.visionforgelabs.in/',
+    showcaseFrame: true,
+  },
+  {
+    id: 'p5',
+    name: 'E-Cell CGC Landran',
+    category: 'Startup Ecosystem Platform',
+    tag: 'Website',
+    barLabel: 'ecellcgc.in',
+    caption: 'E-Cell CGC Landran — A bold, kinetic platform for student founders — Think. Build. Become.',
+    ctaLabel: 'Visit live preview ↗',
+    palette: ['#E4F1FF', '#0044CC', '#0B1930'],
+    metrics: '1,000+ members · 15+ startups · 20+ speakers',
+    image: '/images/project5.jpeg',
+    liveUrl: 'https://ecellcgc.in',
+  },
+  {
     id: 'p1',
     name: 'Bloom Infotech',
     category: 'Custom PC Builds & Tech Store',
@@ -248,19 +290,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     liveUrl: 'https://geetanjali-bgp.vercel.app',
   },
   {
-    id: 'p5',
-    name: 'E-Cell CGC Landran',
-    category: 'Startup Ecosystem Platform',
-    tag: 'Website',
-    barLabel: 'ecellcgc.in',
-    caption: 'E-Cell CGC Landran — A bold, kinetic platform for student founders — Think. Build. Become.',
-    ctaLabel: 'Visit live preview ↗',
-    palette: ['#E4F1FF', '#0044CC', '#0B1930'],
-    metrics: '1,000+ members · 15+ startups · 20+ speakers',
-    image: '/images/project5.jpeg',
-    liveUrl: 'https://ecellcgc.in',
-  },
-  {
     id: 'p6',
     name: "Calcutta d'Rasoi",
     category: 'Bengali Restaurant & Café',
@@ -272,20 +301,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     metrics: 'Restaurant & Café modes · Table booking',
     image: '/images/project6.jpeg',
     liveUrl: 'https://calcutta-d-rasoi-website-bwur.vercel.app',
-  },
-  {
-    id: 'p7',
-    name: 'Prasad Studio',
-    category: 'Wedding Photography & Films',
-    tag: 'Website',
-    barLabel: 'prasadstudio.visionforgelabs.in',
-    caption: 'Prasad Studio — Cinematic wedding storytelling built for “Aapki Shaadi, Hamari Kahani”.',
-    ctaLabel: 'Visit live preview ↗',
-    palette: ['#18130B', '#D9B65C', '#F8F4EC'],
-    metrics: 'Wedding showcase · Date & WhatsApp booking',
-    image: '/images/project7.jpg',
-    liveUrl: 'https://prasadstudio.visionforgelabs.in/',
-    showcaseFrame: true,
   },
 ];
 

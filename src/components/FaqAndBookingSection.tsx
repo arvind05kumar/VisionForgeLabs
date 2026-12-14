@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FAQ_ITEMS } from '../data/agencyData';
+import { CONTACT_INFO, FAQ_ITEMS } from '../data/agencyData';
 import { useScrollReveal } from '../hooks/useReveal';
 import { SparkleIcon } from './Icons';
 
@@ -56,13 +56,11 @@ export function FaqAndBookingSection({ onBookClick }: FaqAndBookingSectionProps)
 
             <p style={{ marginTop: 28, fontSize: 15, color: 'var(--ink-2)' }}>
               Still curious?{' '}
-              <button
-                type="button"
-                onClick={onBookClick}
+              <a
+                href={CONTACT_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
-                  background: 'transparent',
-                  border: 'none',
-                  padding: 0,
                   fontWeight: 700,
                   color: 'var(--green-ink)',
                   textDecoration: 'underline',
@@ -70,13 +68,13 @@ export function FaqAndBookingSection({ onBookClick }: FaqAndBookingSectionProps)
                 }}
               >
                 WhatsApp us
-              </button>{' '}
+              </a>{' '}
               or mail{' '}
               <a
-                href="mailto:partnerships@visionforgelabs.com"
+                href={`mailto:${CONTACT_INFO.email}`}
                 style={{ fontWeight: 700, color: 'var(--green-ink)', textDecoration: 'underline', textUnderlineOffset: 3 }}
               >
-                partnerships@visionforgelabs.com
+                {CONTACT_INFO.email}
               </a>
             </p>
           </div>

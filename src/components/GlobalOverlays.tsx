@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { CONTACT_INFO } from '../data/agencyData';
 import { WhatsAppIcon } from './Icons';
 
 export function PageLoader() {
@@ -27,20 +28,21 @@ export function PageLoader() {
   );
 }
 
-export function FloatingWhatsApp({ onBookClick }: { onBookClick: () => void }) {
+export function FloatingWhatsApp() {
   return (
     <div className="fd-wa">
       <div className="fd-wa-ring" />
       <div className="fd-wa-ring r2" />
       <span className="fd-wa-tip">Chat with us on WhatsApp</span>
-      <button
-        type="button"
-        onClick={onBookClick}
+      <a
+        href={CONTACT_INFO.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         className="fd-wa-btn"
         aria-label="Chat with Vision Forge Labs on WhatsApp"
       >
         <WhatsAppIcon size={28} color="#FFFFFF" />
-      </button>
+      </a>
     </div>
   );
 }

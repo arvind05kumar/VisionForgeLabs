@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CONTACT_INFO, openMailtoDraft } from '../data/agencyData';
 import { InstagramIcon, SparkleIcon, WhatsAppIcon } from './Icons';
 import { Navbar } from './Navbar';
 
@@ -32,6 +33,7 @@ export function ContactPage({
   const [company, setCompany] = useState('');
   const [brief, setBrief] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [lastMailtoUrl, setLastMailtoUrl] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const toggleService = (opt: string) => {
@@ -41,9 +43,26 @@ export function ContactPage({
   };
 
   const copyEmail = () => {
-    navigator.clipboard?.writeText('partnerships@visionforgelabs.com').catch(() => {});
+    navigator.clipboard?.writeText(CONTACT_INFO.email).catch(() => {});
     setCopiedEmail(true);
     window.setTimeout(() => setCopiedEmail(false), 2200);
+  };
+
+  const handleEnquirySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = `New Project Enquiry — ${name || 'Founder'} | Vision Forge Labs`;
+    const mailtoUrl = openMailtoDraft(subject, [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Mobile / WhatsApp: ${phone}`,
+      `Company / Startup: ${company || 'Not specified'}`,
+      `Services: ${selectedServices.join(', ')}`,
+      '',
+      'Project Brief & Timeline:',
+      brief,
+    ]);
+    setLastMailtoUrl(mailtoUrl);
+    setSubmitted(true);
   };
 
   return (
@@ -161,13 +180,22 @@ export function ContactPage({
                     <strong>{email || 'your email'}</strong> / <strong>{phone || 'WhatsApp'}</strong> shortly.
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22 }}>
+                    {lastMailtoUrl && (
+                      <a
+                        href={lastMailtoUrl}
+                        className="fd-btn fd-btn-green"
+                        style={{ minHeight: 50, padding: '0 22px' }}
+                      >
+                        Open Email Draft →
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={onBookClick}
-                      className="fd-btn fd-btn-green"
+                      className="fd-btn fd-btn-white"
                       style={{ minHeight: 50, padding: '0 22px' }}
                     >
-                      Skip ahead &amp; book Google Meet →
+                      Book Google Meet →
                     </button>
                     <button
                       type="button"
@@ -181,10 +209,7 @@ export function ContactPage({
                 </div>
               ) : (
                 <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setSubmitted(true);
-                  }}
+                  onSubmit={handleEnquirySubmit}
                   style={{ display: 'flex', flexDirection: 'column', gap: 20 }}
                 >
                   {/* Services multi-select pills */}
@@ -257,7 +282,7 @@ export function ContactPage({
                         name="phone"
                         type="tel"
                         required
-                        placeholder="+91 98765 43210"
+                        placeholder={CONTACT_INFO.phoneDisplay}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="fd-input"
@@ -412,7 +437,7 @@ export function ContactPage({
 
               {/* Direct Contact Bento Tiles (Phone, Email, Social) */}
               <div className="fd-contact-tiles">
-                <a href="tel:+919876543210" className="fd-wwdc" style={{ minHeight: 152 }}>
+                <a href={CONTACT_INFO.phoneHref} className="fd-wwdc" style={{ minHeight: 152 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div className="fd-wwdc-icon" style={{ background: '#DCEEFF' }}>
                       <WhatsAppIcon size={22} color="#0B1930" />
@@ -423,7 +448,7 @@ export function ContactPage({
                     <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--green-ink)', letterSpacing: '0.08em' }}>
                       MOBILE &amp; WHATSAPP
                     </div>
-                    <div style={{ fontSize: 18, fontWeight: 800, marginTop: 4 }}>+91 98765 43210</div>
+                    <div style={{ fontSize: 18, fontWeight: 800, marginTop: 4 }}>{CONTACT_INFO.phoneDisplay}</div>
                     <div style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 2 }}>
                       Direct founder desk · quick voice/chat
                     </div>
@@ -452,7 +477,7 @@ export function ContactPage({
                       PARTNERSHIPS EMAIL
                     </div>
                     <div style={{ fontSize: 16.5, fontWeight: 800, marginTop: 4 }}>
-                      partnerships@visionforgelabs.com
+                      {CONTACT_INFO.email}
                     </div>
                     <div style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 2 }}>
                       Decks, RFPs &amp; custom retainers
