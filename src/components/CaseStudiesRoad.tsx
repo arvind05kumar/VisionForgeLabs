@@ -1,20 +1,29 @@
 import React, { useEffect, useRef } from 'react';
-import { CASE_STUDIES, CaseStudyItem } from '../data/agencyData';
+import { PROCESS_STAGES, ProcessStage } from '../data/agencyData';
 import { useCountUp, useScrollReveal } from '../hooks/useReveal';
 import { TopDownCarSvg } from './Icons';
-import { CaseStudyArtwork } from './VisualArt';
 
 interface CaseStudiesRoadProps {
-  onSelectCase: (cs: CaseStudyItem) => void;
-  onMoreCases: () => void;
+  onBookClick: () => void;
+  onExploreWorks: () => void;
 }
 
+// 6-turn continuous winding S-curve across viewBox 0..200 x 0..1800
 const ROAD_PATH_D =
-  'M100,0 L100,165 C100,270 172,240 172,330 C172,420 28,430 28,530 C28,630 172,640 172,740 C172,840 100,850 100,990';
+  'M100,0 L100,115 ' +
+  'C100,210 170,210 170,300 ' +
+  'C170,390 30,410 30,520 ' +
+  'C30,630 170,650 170,760 ' +
+  'C170,870 30,890 30,1000 ' +
+  'C30,1110 170,1130 170,1240 ' +
+  'C170,1350 30,1380 30,1490 ' +
+  'C30,1600 100,1630 100,1800';
 
-export function CaseStudiesRoad({ onSelectCase, onMoreCases }: CaseStudiesRoadProps) {
+const STOP_POSITIONS = ['8.5%', '25%', '41.5%', '58%', '74.5%', '91%'];
+
+export function CaseStudiesRoad({ onBookClick, onExploreWorks }: CaseStudiesRoadProps) {
   const { ref, shown } = useScrollReveal();
-  const crores = useCountUp(3, shown, 1200);
+  const stageCount = useCountUp(6, shown, 900);
 
   const roadContainerRef = useRef<HTMLDivElement | null>(null);
   const pathRef = useRef<SVGPathElement | null>(null);
@@ -39,17 +48,16 @@ export function CaseStudiesRoad({ onSelectCase, onMoreCases }: CaseStudiesRoadPr
       const totalLen = pathEl.getTotalLength();
       const len = progress * totalLen;
       const pt = pathEl.getPointAtLength(len);
-      const ptAhead = pathEl.getPointAtLength(Math.min(totalLen, len + 4));
-      const ptBehind = pathEl.getPointAtLength(Math.max(0, len - 4));
+      const ptAhead = pathEl.getPointAtLength(Math.min(totalLen, len + 5));
+      const ptBehind = pathEl.getPointAtLength(Math.max(0, len - 5));
 
       const dx = ptAhead.x - ptBehind.x;
       const dy = ptAhead.y - ptBehind.y;
-      // Car SVG faces UP (0 deg = -Y); convert path tangent to CSS rotation
       const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
 
       const svgRect = pathEl.ownerSVGElement?.getBoundingClientRect();
       const scaleX = svgRect ? svgRect.width / 200 : 1;
-      const scaleY = svgRect ? svgRect.height / 990 : 1;
+      const scaleY = svgRect ? svgRect.height / 1800 : 1;
 
       const xPx = pt.x * scaleX;
       const yPx = pt.y * scaleY;
@@ -83,71 +91,78 @@ export function CaseStudiesRoad({ onSelectCase, onMoreCases }: CaseStudiesRoadPr
         {/* Top Header */}
         <div className="fd-sec-head">
           <div>
-            <div className="fd-kicker">CASE STUDIES</div>
+            <div className="fd-kicker">INSIDE THE FORGE · HOW WE WORK</div>
             <h2 className="fd-h2">
-              <span className="fd-green-ink">3 FOUNDERS.</span> 3 WINS. ONE ROAD.
+              <span className="fd-green-ink">SIX STAGES.</span> FROM SPARK TO{' '}
+              <span className="fd-serif" style={{ textTransform: 'none', fontWeight: 400, fontSize: '1.08em' }}>
+                market dominance.
+              </span>
             </h2>
           </div>
 
-          <div style={{ textAlign: 'left', maxWidth: 290 }}>
+          <div style={{ textAlign: 'left', maxWidth: 320 }}>
             <div
               className="fd-num"
-              style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 54, lineHeight: 0.96, letterSpacing: '-0.02em', color: 'var(--ink)' }}
+              style={{
+                fontFamily: 'var(--display)',
+                fontWeight: 800,
+                fontSize: 50,
+                lineHeight: 0.96,
+                letterSpacing: '-0.02em',
+                color: 'var(--ink)',
+              }}
             >
-              ₹{crores}Cr<span className="fd-green-ink">+</span>
+              0{stageCount} <span className="fd-green-ink">STAGES</span>
             </div>
-            <div style={{ fontSize: 15, color: 'var(--ink-3)', marginTop: 6 }}>
-              raised or realised by clients on products we built
+            <div style={{ fontSize: 14.5, color: 'var(--ink-3)', marginTop: 6 }}>
+              3–4 weeks for brand sites · 8–12 weeks for SaaS &amp; Commerce
             </div>
           </div>
         </div>
 
-        {/* Winding Road Grid */}
+        {/* 6-Stage Winding Road Grid */}
         <div ref={roadContainerRef} className="fd-road">
           {/* Center SVG Road Column */}
           <div className="fd-road-center">
             <svg
               className="fd-rsvg"
-              viewBox="0 0 200 990"
+              viewBox="0 0 200 1800"
               preserveAspectRatio="none"
               fill="none"
               aria-hidden="true"
             >
-              {/* Outer Curb */}
               <path
                 d={ROAD_PATH_D}
                 stroke="#CFE3FA"
-                strokeWidth="56"
+                strokeWidth="54"
                 strokeLinecap="round"
               />
-              {/* Asphalt */}
               <path
                 ref={pathRef}
                 d={ROAD_PATH_D}
                 stroke="#0B1930"
-                strokeWidth="48"
+                strokeWidth="44"
                 strokeLinecap="round"
               />
-              {/* Center Dashed Line */}
               <path
                 d={ROAD_PATH_D}
                 stroke="#FFFFFF"
                 strokeWidth="2.5"
-                strokeDasharray="14 13"
+                strokeDasharray="14 14"
                 strokeLinecap="round"
               />
             </svg>
 
-            {/* Milestone Stops 1, 2, 3 */}
-            <div className="fd-st fd-pulse" style={{ top: '17%' }}>
-              1
-            </div>
-            <div className="fd-st fd-pulse" style={{ top: '50%' }}>
-              2
-            </div>
-            <div className="fd-st fd-pulse" style={{ top: '83%' }}>
-              3
-            </div>
+            {/* 6 Milestone Stops */}
+            {PROCESS_STAGES.map((stage, i) => (
+              <div
+                key={stage.stopNumber}
+                className="fd-st fd-pulse"
+                style={{ top: STOP_POSITIONS[i] }}
+              >
+                {stage.stopNumber}
+              </div>
+            ))}
 
             {/* Scroll-driven Car */}
             <div ref={carRef} className="fd-car" aria-hidden="true">
@@ -156,40 +171,55 @@ export function CaseStudiesRoad({ onSelectCase, onMoreCases }: CaseStudiesRoadPr
             </div>
           </div>
 
-          {/* Row 1: Card Left, Quote Right */}
-          <div className="fd-case-slot" style={{ gridColumn: 1, gridRow: 1 }}>
-            <CaseCard item={CASE_STUDIES[0]} tilt="tilt-left" onClick={() => onSelectCase(CASE_STUDIES[0])} />
-          </div>
-          <div className="fd-road-quote" style={{ gridColumn: 3, gridRow: 1, justifySelf: 'start' }}>
-            {CASE_STUDIES[0].quote}
-          </div>
-
-          {/* Row 2: Quote Left, Card Right */}
-          <div className="fd-road-quote" style={{ gridColumn: 1, gridRow: 2, justifySelf: 'end', textAlign: 'right' }}>
-            {CASE_STUDIES[1].quote}
-          </div>
-          <div className="fd-case-slot" style={{ gridColumn: 3, gridRow: 2 }}>
-            <CaseCard item={CASE_STUDIES[1]} tilt="tilt-right" onClick={() => onSelectCase(CASE_STUDIES[1])} />
-          </div>
-
-          {/* Row 3: Card Left, Quote Right */}
-          <div className="fd-case-slot" style={{ gridColumn: 1, gridRow: 3 }}>
-            <CaseCard item={CASE_STUDIES[2]} tilt="tilt-left" onClick={() => onSelectCase(CASE_STUDIES[2])} />
-          </div>
-          <div className="fd-road-quote" style={{ gridColumn: 3, gridRow: 3, justifySelf: 'start' }}>
-            {CASE_STUDIES[2].quote}
-          </div>
+          {/* 6 Alternating Stage Tiles + Margin Quotes */}
+          {PROCESS_STAGES.map((stage, idx) => {
+            const isLeft = idx % 2 === 0;
+            const row = idx + 1;
+            return (
+              <React.Fragment key={stage.stopNumber}>
+                <div
+                  className="fd-case-slot"
+                  style={{ gridColumn: isLeft ? 1 : 3, gridRow: row }}
+                >
+                  <StageTile
+                    stage={stage}
+                    tilt={isLeft ? 'tilt-left' : 'tilt-right'}
+                    onClick={onBookClick}
+                  />
+                </div>
+                <div
+                  className="fd-road-quote"
+                  style={{
+                    gridColumn: isLeft ? 3 : 1,
+                    gridRow: row,
+                    justifySelf: isLeft ? 'start' : 'end',
+                    textAlign: isLeft ? 'left' : 'right',
+                  }}
+                >
+                  {stage.quote}
+                </div>
+              </React.Fragment>
+            );
+          })}
         </div>
 
-        {/* Bottom CTA */}
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 56 }}>
+        {/* Bottom CTAs */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 14, marginTop: 52 }}>
           <button
             type="button"
-            onClick={onMoreCases}
-            className="fd-btn fd-btn-white"
-            style={{ minHeight: 56, padding: '0 28px', fontSize: 16 }}
+            onClick={onBookClick}
+            className="fd-btn fd-btn-green"
+            style={{ minHeight: 54, padding: '0 26px', fontSize: 15.5 }}
           >
-            More case studies →
+            Start at Stage 01 →
+          </button>
+          <button
+            type="button"
+            onClick={onExploreWorks}
+            className="fd-btn fd-btn-white"
+            style={{ minHeight: 54, padding: '0 26px', fontSize: 15.5 }}
+          >
+            See shipped works
           </button>
         </div>
       </div>
@@ -197,18 +227,18 @@ export function CaseStudiesRoad({ onSelectCase, onMoreCases }: CaseStudiesRoadPr
   );
 }
 
-function CaseCard({
-  item,
+function StageTile({
+  stage,
   tilt,
   onClick,
 }: {
-  item: CaseStudyItem;
+  stage: ProcessStage;
   tilt: 'tilt-left' | 'tilt-right';
   onClick: () => void;
 }) {
   return (
     <article
-      className={`fd-case-card fd-zoom ${tilt}`}
+      className={`fd-stage-card ${tilt}`}
       onClick={onClick}
       role="button"
       tabIndex={0}
@@ -219,58 +249,64 @@ function CaseCard({
         }
       }}
     >
-      <div className="fd-case-thumb">
-        <CaseStudyArtwork item={item} />
-      </div>
-
-      <div style={{ padding: '18px 10px 0' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-          <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.1em', color: 'var(--ink-3)' }}>
-            {item.caseCode}
-          </span>
-          <span
-            style={{
-              background: item.badgeBg,
-              border: '1px solid var(--line)',
-              borderRadius: 999,
-              padding: '4px 12px',
-              fontSize: 12.5,
-              fontWeight: 700,
-              color: 'var(--ink)',
-            }}
-          >
-            {item.sector}
-          </span>
-        </div>
-
-        <div
-          className="fd-num"
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+        <span style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: '0.1em', color: 'var(--green-ink)' }}>
+          {stage.stepLabel}
+        </span>
+        <span
           style={{
-            fontFamily: 'var(--display)',
-            fontWeight: 800,
-            fontSize: 'clamp(40px, 4vw, 56px)',
-            lineHeight: 0.98,
-            letterSpacing: '-0.02em',
-            marginTop: 14,
+            background: stage.badgeBg,
+            border: '1px solid var(--line-2)',
+            borderRadius: 999,
+            padding: '4px 10px',
+            fontSize: 11.5,
+            fontWeight: 700,
             color: 'var(--ink)',
           }}
         >
-          {item.metric}
-        </div>
-        <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--green-ink)', marginTop: 4 }}>
-          {item.metricLabel}
-        </div>
-
-        <h3 style={{ fontSize: 22, fontWeight: 700, margin: '12px 0 6px' }}>{item.title}</h3>
-        <p style={{ fontSize: 15, color: 'var(--ink-2)', margin: '0 0 12px', lineHeight: 1.5 }}>
-          {item.subtitle}
-        </p>
-        <p className="fd-case-mobile-quote fd-serif">{item.quote}</p>
-
-        <span style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--ink)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          Read the story →
+          {stage.deliverable}
         </span>
       </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 12 }}>
+        <h3
+          style={{
+            fontFamily: 'var(--display)',
+            fontWeight: 800,
+            fontSize: 'clamp(22px, 2.3vw, 28px)',
+            lineHeight: 1.05,
+            letterSpacing: '-0.02em',
+            textTransform: 'uppercase',
+            margin: 0,
+          }}
+        >
+          {stage.title}
+        </h3>
+        <span
+          style={{
+            width: 30,
+            height: 30,
+            borderRadius: '50%',
+            background: 'var(--soft)',
+            border: '1px solid var(--line)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: 13,
+            fontWeight: 800,
+            flexShrink: 0,
+          }}
+        >
+          →
+        </span>
+      </div>
+
+      <p style={{ fontSize: 14.5, color: 'var(--ink-2)', margin: '10px 0 0', lineHeight: 1.52 }}>
+        {stage.description}
+      </p>
+      <p className="fd-case-mobile-quote fd-serif" style={{ marginTop: 10, marginBottom: 0 }}>
+        {stage.quote}
+      </p>
     </article>
   );
 }

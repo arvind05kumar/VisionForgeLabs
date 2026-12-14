@@ -119,8 +119,8 @@ export default function App() {
             />
 
             <CaseStudiesRoad
-              onSelectCase={(item) => setModal({ type: 'case', item })}
-              onMoreCases={() => setModal({ type: 'cases-all' })}
+              onBookClick={openBooking}
+              onExploreWorks={navigateToWorks}
             />
 
             <ServicesSection onSelectService={(item) => setModal({ type: 'service', item })} />
