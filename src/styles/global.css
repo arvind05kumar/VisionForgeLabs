@@ -263,7 +263,7 @@ img, svg {
   position: absolute;
   inset: 6px;
   border-radius: 50%;
-  border: 2px solid var(--green);
+  border: 2px solid #25D366;
   pointer-events: none;
   animation: fdWaRing 2.4s ease-out infinite;
 }
@@ -278,19 +278,19 @@ img, svg {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6BCBFF, #3CAEFF);
+  background: linear-gradient(135deg, #2EE676, #1DB954);
   border: 1.5px solid var(--ink);
-  box-shadow: 0 12px 26px rgba(1, 96, 251, 0.24);
+  box-shadow: 0 12px 26px rgba(37, 211, 102, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink);
+  color: #FFFFFF;
   transition: transform 0.28s var(--ease-bounce), box-shadow 0.25s ease;
 }
 
 .fd-wa:hover .fd-wa-btn {
   transform: scale(1.1) rotate(-8deg);
-  box-shadow: 0 16px 32px rgba(1, 96, 251, 0.32);
+  box-shadow: 0 16px 32px rgba(37, 211, 102, 0.42);
 }
 
 .fd-wa-tip {
@@ -662,14 +662,18 @@ img, svg {
   border: 1.5px solid #B6D8FA;
   background: radial-gradient(70% 60% at 50% 30%, #FFFFFF, #D6EBFF);
   overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   box-shadow: 0 28px 60px rgba(1, 96, 251, 0.12);
 }
 
 .fd-arch img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  width: 92%;
+  height: auto;
+  max-height: 86%;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .fd-arch-sparkle {

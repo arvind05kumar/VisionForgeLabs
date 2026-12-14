@@ -110,7 +110,7 @@ export function FloatingWhatsApp({ onBookClick }: { onBookClick: () => void }) {
         className="fd-wa-btn"
         aria-label="Chat with Vision Forge Labs on WhatsApp"
       >
-        <WhatsAppIcon size={26} color="#0B1930" />
+        <WhatsAppIcon size={28} color="#FFFFFF" />
       </button>
     </div>
   );

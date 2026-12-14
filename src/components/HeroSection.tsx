@@ -91,8 +91,8 @@ export function HeroSection({
 
           <div className="fd-arch">
             <img
-              src="/images/founders-hero.jpg"
-              alt="Arvind Verma and Ananya Rao, Co-founders of Vision Forge Labs"
+              src="/images/people cutout.png"
+              alt="Arvind Kumar and Pranay Kumar, Founder and Co-founder of Vision Forge Labs"
             />
           </div>
 
@@ -108,8 +108,8 @@ export function HeroSection({
               }}
             />
             <div>
-              <div style={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.15 }}>Arvind Verma</div>
-              <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>Co-founder · Product</div>
+              <div style={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.15 }}>Arvind Kumar</div>
+              <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>Founder</div>
             </div>
           </div>
 
@@ -125,8 +125,8 @@ export function HeroSection({
               }}
             />
             <div>
-              <div style={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.15 }}>Ananya Rao</div>
-              <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>Co-founder · Engineering</div>
+              <div style={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.15 }}>Pranay Kumar</div>
+              <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>Co-founder</div>
             </div>
           </div>
         </div>

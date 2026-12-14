@@ -156,7 +156,7 @@ export function ContactPage({
                     WE&apos;VE GOT YOUR BRIEF, {name ? name.toUpperCase() : 'FOUNDER'}!
                   </h3>
                   <p style={{ color: 'var(--ink-2)', lineHeight: 1.6, marginTop: 10 }}>
-                    Arvind &amp; Ananya have received your enquiry for{' '}
+                    Arvind &amp; Pranay have received your enquiry for{' '}
                     <strong>{selectedServices.join(', ')}</strong>. We&apos;ll reach out at{' '}
                     <strong>{email || 'your email'}</strong> / <strong>{phone || 'WhatsApp'}</strong> shortly.
                   </p>
@@ -496,7 +496,7 @@ export function ContactPage({
                   <div>
                     <div style={{ fontSize: 16, fontWeight: 700 }}>Prefer a live 30-min call?</div>
                     <div style={{ fontSize: 13.5, color: '#B4D6FA' }}>
-                      Pick an instant Google Meet slot with Arvind &amp; Ananya
+                      Pick an instant Google Meet slot with Arvind &amp; Pranay
                     </div>
                   </div>
                 </div>

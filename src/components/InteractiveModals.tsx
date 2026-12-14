@@ -104,7 +104,7 @@ export function InteractiveModals({
                 </div>
                 <p style={{ margin: '10px 0 0', color: 'var(--ink-2)' }}>
                   We&apos;ve prepared a Google Meet invite for <strong>{founderName || 'you'}</strong> ({founderEmail || 'your inbox'}) to discuss{' '}
-                  <strong>{projectGoal}</strong> with Arvind &amp; Ananya.
+                  <strong>{projectGoal}</strong> with Arvind &amp; Pranay.
                 </p>
                 <button
                   type="button"

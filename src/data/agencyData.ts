@@ -369,8 +369,8 @@ export const SERVICES_DATA: ServiceItem[] = [
 ];
 
 export const TEAM_MEMBERS: TeamMember[] = [
-  { id: 't1', badgeNo: '#001', name: 'Arvind Verma', role: 'Co-founder · Product', lovesBuilding: '0-to-1 founder MVPs', quote: 'Ship fast, polish harder.', tenure: '4 years at Vision Forge', shirtColor: '#4AB6F7', bgTint: '#E2F1FF', skinTone: '#D99B72', hairColor: '#0B1930' },
-  { id: 't2', badgeNo: '#002', name: 'Ananya Rao', role: 'Co-founder · Engineering', lovesBuilding: 'Zero-latency web & AI systems', quote: 'Clean architecture scales.', tenure: '4 years at Vision Forge', shirtColor: '#0160FB', bgTint: '#DCEEFF', skinTone: '#D4916A', hairColor: '#0B1930' },
+  { id: 't1', badgeNo: '#001', name: 'Arvind Kumar', role: 'Founder', lovesBuilding: '0-to-1 founder MVPs', quote: 'Ship fast, polish harder.', tenure: '4 years at Vision Forge', shirtColor: '#4AB6F7', bgTint: '#E2F1FF', skinTone: '#D99B72', hairColor: '#0B1930' },
+  { id: 't2', badgeNo: '#002', name: 'Pranay Kumar', role: 'Co-founder', lovesBuilding: 'Zero-latency web & AI systems', quote: 'Clean architecture scales.', tenure: '4 years at Vision Forge', shirtColor: '#0160FB', bgTint: '#DCEEFF', skinTone: '#D4916A', hairColor: '#0B1930' },
   { id: 't3', badgeNo: '#003', name: 'Kabir Mehta', role: 'Head of Design', lovesBuilding: 'Tactile brand systems', quote: 'Every pixel earns its rent.', tenure: '3 years at Vision Forge', shirtColor: '#0B1930', bgTint: '#EAF4FF', skinTone: '#E5AE87', hairColor: '#1B1B1B', glasses: true },
   { id: 't4', badgeNo: '#004', name: 'Rohan Nair', role: 'Lead AI Architect', lovesBuilding: 'Multi-agent RAG pipelines', quote: 'Evals before prompts.', tenure: '2.5 years at Vision Forge', shirtColor: '#2484F5', bgTint: '#D8ECFF', skinTone: '#C8855D', hairColor: '#0B1930', glasses: true },
   { id: 't5', badgeNo: '#005', name: 'Meera Kapoor', role: 'Mobile Lead', lovesBuilding: '60fps native gestures', quote: 'Make taps feel magical.', tenure: '3 years at Vision Forge', shirtColor: '#58BFFF', bgTint: '#E6F3FF', skinTone: '#EAB996', hairColor: '#1E293B' },
@@ -489,6 +489,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'What happens on the free 30-minute discovery call?',
-    a: 'You meet directly with Arvind & Ananya (our co-founders)—no pushy sales reps. We map your product goals, identify the fastest path to traction, and share a clear scope + timeline within 24 hours.',
+    a: 'You meet directly with Arvind & Pranay (our founder & co-founder)—no pushy sales reps. We map your product goals, identify the fastest path to traction, and share a clear scope + timeline within 24 hours.',
   },
 ];

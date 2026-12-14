@@ -100,7 +100,7 @@ export function AboutPage({
                 }}
               >
                 Vision Forge Labs is a product engineering, brand, and AI studio founded by{' '}
-                <strong>Arvind Verma</strong> and <strong>Ananya Rao</strong>. We partner with ambitious
+                <strong>Arvind Kumar</strong> and <strong>Pranay Kumar</strong>. We partner with ambitious
                 founders from day zero—combining{' '}
                 <span className="fd-serif" style={{ fontSize: '1.22em', color: 'var(--green-ink)' }}>
                   kinetic craft
