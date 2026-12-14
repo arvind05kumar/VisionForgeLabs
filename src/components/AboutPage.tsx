@@ -204,6 +204,104 @@ export function AboutPage({
               </div>
             ))}
           </div>
+
+          {/* Meet the Founders Showcase */}
+          <div className="fd-about-founders-grid">
+            <div
+              className="fd-arch-wrap"
+              style={{
+                width: '100%',
+                maxWidth: 500,
+                marginInline: 'auto',
+                opacity: 1,
+                transform: 'none',
+                animation: 'none',
+              }}
+            >
+              <SparkleIcon size={44} className="fd-twinkle fd-arch-sparkle" />
+
+              <div className="fd-arch">
+                <img
+                  src="/images/people cutout.png"
+                  alt="Arvind Kumar and Pranay Kumar, Founder and Co-founder of Vision Forge Labs"
+                />
+              </div>
+
+              <div className="fd-founder-tag left fd-float">
+                <span
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: '50%',
+                    background: 'var(--green)',
+                    border: '1.5px solid #111111',
+                    flexShrink: 0,
+                  }}
+                />
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.15 }}>Arvind Kumar</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>Founder</div>
+                </div>
+              </div>
+
+              <div className="fd-founder-tag right fd-float-delay">
+                <span
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: '50%',
+                    background: 'var(--green)',
+                    border: '1.5px solid #111111',
+                    flexShrink: 0,
+                  }}
+                />
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.15 }}>Pranay Kumar</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--ink-3)' }}>Co-founder</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="fd-kicker">MEET THE FOUNDERS</div>
+              <h2 className="fd-h2" style={{ fontSize: 'clamp(30px, 3.8vw, 52px)' }}>
+                FOUNDERS WHO <span className="fd-green-ink">SHIP</span> WITH YOU.
+              </h2>
+              <p style={{ fontSize: 16.5, color: 'var(--ink-2)', lineHeight: 1.6, margin: '18px 0 22px' }}>
+                Led directly by <strong>Arvind Kumar</strong> (Founder) and <strong>Pranay Kumar</strong> (Co-founder),
+                Vision Forge Labs works as your embedded product &amp; engineering arm—no layers of account managers, no
+                generic templates, just sharp strategy and production code every week.
+              </p>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 24 }}>
+                {['✓ Direct founder-led sprints', '✓ 25+ products shipped live', '✓ Web · Apps · AI SaaS'].map((item) => (
+                  <span
+                    key={item}
+                    style={{
+                      background: '#FFFFFF',
+                      border: '1.5px solid var(--ink)',
+                      borderRadius: 999,
+                      padding: '8px 15px',
+                      fontSize: 13.5,
+                      fontWeight: 700,
+                      color: 'var(--ink)',
+                    }}
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={onBookClick}
+                className="fd-btn fd-btn-green"
+                style={{ minHeight: 54, padding: '0 24px', fontSize: 15.5 }}
+              >
+                Book a 1:1 call with Arvind &amp; Pranay →
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

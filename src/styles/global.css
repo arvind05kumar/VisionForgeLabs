@@ -184,63 +184,6 @@ img, svg {
 }
 
 /* ================================
-   2. CUSTOM CURSOR
-   ================================ */
-.fd-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  border-radius: 50%;
-  border: 1.5px solid var(--green-ink);
-  background: rgba(74, 182, 247, 0.22);
-  pointer-events: none;
-  z-index: 250;
-  opacity: 0;
-  transition:
-    opacity 0.25s ease,
-    width 0.24s var(--ease-out),
-    height 0.24s var(--ease-out),
-    margin 0.24s var(--ease-out),
-    background-color 0.24s ease,
-    border-color 0.24s ease;
-  will-change: transform;
-}
-
-.fd-cursor.is-visible {
-  opacity: 1;
-}
-
-.fd-cursor.is-idle {
-  width: 18px;
-  height: 18px;
-  margin: -9px 0 0 -9px;
-}
-
-.fd-cursor.is-hover {
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
-  background: rgba(74, 182, 247, 0.34);
-  border-color: var(--ink);
-}
-
-.fd-cursor.is-down {
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
-  background: rgba(1, 96, 251, 0.32);
-}
-
-@media (hover: none), (pointer: coarse) {
-  .fd-cursor {
-    display: none !important;
-  }
-}
-
-/* ================================
    3. FLOATING WHATSAPP FAB
    ================================ */
 .fd-wa {
@@ -2408,6 +2351,14 @@ img, svg {
   margin-top: 28px;
 }
 
+.fd-about-founders-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 44px;
+  align-items: center;
+  margin-top: 56px;
+}
+
 .fd-about-visual-card {
   position: relative;
   background: var(--paper);
@@ -2436,7 +2387,8 @@ img, svg {
   .fd-works-cases-grid {
     grid-template-columns: 1fr;
   }
-  .fd-about-hero-grid {
+  .fd-about-hero-grid,
+  .fd-about-founders-grid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
