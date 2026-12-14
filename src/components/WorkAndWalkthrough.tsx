@@ -319,21 +319,37 @@ export function WorkAndWalkthrough({
 
           <div style={{ fontSize: 15.5, color: 'var(--ink-2)', fontWeight: 500, maxWidth: 640 }}>
             {currentItem.caption}{' '}
-            <button
-              type="button"
-              onClick={() => onOpenPortfolio(currentItem)}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                padding: 0,
-                fontWeight: 700,
-                color: 'var(--green-ink)',
-                textDecoration: 'underline',
-                textUnderlineOffset: 4,
-              }}
-            >
-              {currentItem.ctaLabel}
-            </button>
+            {currentItem.liveUrl ? (
+              <a
+                href={currentItem.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  fontWeight: 700,
+                  color: 'var(--green-ink)',
+                  textDecoration: 'underline',
+                  textUnderlineOffset: 4,
+                }}
+              >
+                {currentItem.ctaLabel}
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onOpenPortfolio(currentItem)}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: 0,
+                  fontWeight: 700,
+                  color: 'var(--green-ink)',
+                  textDecoration: 'underline',
+                  textUnderlineOffset: 4,
+                }}
+              >
+                {currentItem.ctaLabel}
+              </button>
+            )}
           </div>
 
           <button

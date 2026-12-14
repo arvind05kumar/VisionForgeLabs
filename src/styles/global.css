@@ -1270,9 +1270,16 @@ img, svg {
   color: var(--ink-3);
 }
 
+.fd-cfc-bar > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .fd-cfc-dots {
   display: flex;
   gap: 5px;
+  flex-shrink: 0;
 }
 
 .fd-cfc-dots span {
@@ -1284,8 +1291,9 @@ img, svg {
 
 .fd-cfc-shot {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 944 / 640;
   overflow: hidden;
+  background: #0B0D12;
   border-bottom: 1px solid var(--line-3);
 }
 

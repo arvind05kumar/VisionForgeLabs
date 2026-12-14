@@ -92,6 +92,7 @@ export function WorksPage({
                 f === 'All'
                   ? PORTFOLIO_ITEMS.length
                   : PORTFOLIO_ITEMS.filter((p) => p.tag === f).length;
+              if (f !== 'All' && count === 0) return null;
               const isActive = activeFilter === f;
               return (
                 <button
@@ -172,7 +173,26 @@ export function WorksPage({
 
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
                     <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--green-ink)' }}>{item.metrics}</span>
-                    <span style={{ fontSize: 13.5, fontWeight: 700 }}>Inspect →</span>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
+                      {item.liveUrl && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          style={{
+                            fontSize: 13,
+                            fontWeight: 700,
+                            color: 'var(--green-ink)',
+                            textDecoration: 'underline',
+                            textUnderlineOffset: 3,
+                          }}
+                        >
+                          Live site ↗
+                        </a>
+                      )}
+                      <span style={{ fontSize: 13.5, fontWeight: 700 }}>Inspect →</span>
+                    </div>
                   </div>
                 </div>
               </article>

@@ -2,6 +2,117 @@ import React from 'react';
 import { CaseStudyItem, CulturePhoto, PortfolioItem, TeamMember } from '../data/agencyData';
 
 export function PortfolioMockup({ item }: { item: PortfolioItem }) {
+  if (item.image && item.showcaseFrame) {
+    return (
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          background: 'radial-gradient(circle at 50% 25%, #231C10 0%, #0D0B07 100%)',
+          padding: '10px 14px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 6,
+        }}
+      >
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            padding: '3px 10px',
+            borderRadius: 999,
+            border: '1px solid rgba(217, 182, 92, 0.35)',
+            background: 'rgba(255, 255, 255, 0.03)',
+            fontSize: 9,
+            fontWeight: 700,
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            color: '#F5EFE2',
+          }}
+        >
+          <span
+            style={{
+              width: 12,
+              height: 12,
+              borderRadius: '50%',
+              background: '#D9B65C',
+              color: '#111111',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 8,
+              fontWeight: 800,
+            }}
+          >
+            {item.name.charAt(0)}
+          </span>
+          <span>{item.name}</span>
+          <span style={{ color: '#D9B65C' }}>· {item.category}</span>
+        </div>
+
+        <div
+          style={{
+            width: '94%',
+            borderRadius: 10,
+            overflow: 'hidden',
+            border: '1px solid rgba(217, 182, 92, 0.25)',
+            background: '#141210',
+            boxShadow: '0 10px 24px rgba(0, 0, 0, 0.45)',
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 4,
+              padding: '4px 8px',
+              background: '#1B1814',
+              borderBottom: '1px solid rgba(255,255,255,0.06)',
+            }}
+          >
+            <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#4B453B' }} />
+            <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#4B453B' }} />
+            <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#4B453B' }} />
+          </div>
+          <img
+            src={item.image}
+            alt={`${item.name} — ${item.category}`}
+            loading="lazy"
+            style={{
+              width: '100%',
+              aspectRatio: '1024 / 480',
+              objectFit: 'cover',
+              display: 'block',
+            }}
+          />
+        </div>
+
+        <div style={{ fontSize: 9, color: '#C8BFA8', textAlign: 'center', lineHeight: 1.2 }}>
+          Timeless wedding storytelling with <span style={{ color: '#D9B65C', fontWeight: 700 }}>cinematic warmth</span>.
+        </div>
+      </div>
+    );
+  }
+
+  if (item.image) {
+    return (
+      <img
+        src={item.image}
+        alt={`${item.name} — ${item.category}`}
+        loading="lazy"
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          display: 'block',
+        }}
+      />
+    );
+  }
+
   const [bg, accent, dark] = item.palette;
 
   if (item.tag === 'App') {

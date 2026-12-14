@@ -239,26 +239,41 @@ export function InteractiveModals({
 
             {modal.selected ? (
               <div style={{ marginTop: 16 }}>
-                <div style={{ borderRadius: 18, overflow: 'hidden', border: '1.5px solid #111111', aspectRatio: '16 / 10' }}>
+                <div style={{ borderRadius: 18, overflow: 'hidden', border: '1.5px solid #111111', aspectRatio: '944 / 640', background: '#0B0D12' }}>
                   <PortfolioMockup item={modal.selected} />
                 </div>
                 <p style={{ fontSize: 16, color: 'var(--ink-2)', marginTop: 16 }}>{modal.selected.caption}</p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 16 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginTop: 16 }}>
                   <span style={{ fontWeight: 700, color: 'var(--green-ink)' }}>{modal.selected.metrics}</span>
-                  <button
-                    type="button"
-                    onClick={onOpenBooking}
-                    className="fd-btn fd-btn-green"
-                    style={{ minHeight: 46, padding: '0 20px' }}
-                  >
-                    Build something similar →
-                  </button>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                    {modal.selected.liveUrl && (
+                      <a
+                        href={modal.selected.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fd-btn fd-btn-white"
+                        style={{ minHeight: 46, padding: '0 18px' }}
+                      >
+                        Visit live site ↗
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={onOpenBooking}
+                      className="fd-btn fd-btn-green"
+                      style={{ minHeight: 46, padding: '0 20px' }}
+                    >
+                      Build something similar →
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (
               <div style={{ marginTop: 16 }}>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 18 }}>
-                  {(['All', 'Website', 'App', 'AI SaaS'] as const).map((cat) => (
+                  {(['All', 'Website', 'App', 'AI SaaS'] as const)
+                    .filter((cat) => cat === 'All' || PORTFOLIO_ITEMS.some((p) => p.tag === cat))
+                    .map((cat) => (
                     <button
                       key={cat}
                       type="button"
@@ -289,12 +304,24 @@ export function InteractiveModals({
                         background: '#FFFFFF',
                       }}
                     >
-                      <div style={{ aspectRatio: '1 / 1' }}>
+                      <div style={{ aspectRatio: '944 / 640', background: '#0B0D12' }}>
                         <PortfolioMockup item={p} />
                       </div>
                       <div style={{ padding: 12 }}>
-                        <div style={{ fontWeight: 700 }}>{p.name}</div>
-                        <div style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>{p.metrics}</div>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                          <div style={{ fontWeight: 700 }}>{p.name}</div>
+                          {p.liveUrl && (
+                            <a
+                              href={p.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ fontSize: 12, fontWeight: 700, color: 'var(--green-ink)', textDecoration: 'underline' }}
+                            >
+                              Visit ↗
+                            </a>
+                          )}
+                        </div>
+                        <div style={{ fontSize: 12.5, color: 'var(--ink-3)', marginTop: 2 }}>{p.metrics}</div>
                       </div>
                     </div>
                   ))}
