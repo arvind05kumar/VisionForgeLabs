@@ -57,16 +57,6 @@ export function Navbar({
             Works
           </a>
           <a
-            href="/#cases"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateHome('cases');
-            }}
-            className="fd-nl"
-          >
-            Case Study
-          </a>
-          <a
             href="/about"
             onClick={(e) => {
               e.preventDefault();
@@ -147,16 +137,6 @@ export function Navbar({
             style={currentRoute === 'works' ? { color: 'var(--green-ink)' } : undefined}
           >
             Works
-          </a>
-          <a
-            href="/#cases"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileMenuOpen(false);
-              onNavigateHome('cases');
-            }}
-          >
-            Case Study
           </a>
           <a
             href="/about"

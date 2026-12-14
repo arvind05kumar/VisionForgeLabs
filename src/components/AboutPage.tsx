@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { TEAM_MEMBERS } from '../data/agencyData';
+import { CULTURE_ROW_1, CULTURE_ROW_2, TEAM_MEMBERS } from '../data/agencyData';
 import { SparkleIcon } from './Icons';
 import { Navbar } from './Navbar';
-import { TeamAvatarSvg } from './VisualArt';
+import { CulturePhotoTile, TeamAvatarSvg } from './VisualArt';
 
 interface AboutPageProps {
   onNavigateHome: (sectionId?: string) => void;
@@ -132,12 +132,13 @@ export function AboutPage({
             <div className="fd-about-visual-card">
               <SparkleIcon size={40} className="fd-twinkle fd-arch-sparkle" />
               <img
-                src="/images/studio-team.jpg"
-                alt="Vision Forge Labs design and engineering team in studio"
+                src="/images/about-team.jpg"
+                alt="Vision Forge Labs team together"
                 style={{
                   width: '100%',
-                  aspectRatio: '16 / 10',
+                  aspectRatio: '3 / 2',
                   objectFit: 'cover',
+                  objectPosition: 'center bottom',
                   borderRadius: 18,
                   border: '1px solid var(--line)',
                 }}
@@ -370,6 +371,45 @@ export function AboutPage({
             </button>
             <button type="button" onClick={() => nudge(300)} className="fd-circle-btn" style={{ background: 'var(--green)' }} aria-label="Scroll team right">
               →
+            </button>
+          </div>
+        </div>
+
+        {/* Team Behind The Wonders Dual Marquee */}
+        <div className="fd-culture-wrap">
+          <div className="fd-wrap" style={{ textAlign: 'center', marginBottom: 24 }}>
+            <div className="fd-serif" style={{ fontSize: 36, color: 'var(--ink)' }}>
+              Team behind the wonders
+            </div>
+            <p style={{ margin: '6px 0 0', color: 'var(--ink-3)', fontSize: 15.5 }}>
+              Festivals, birthdays, cricket — and a lot of launches.
+            </p>
+          </div>
+
+          <div className="fd-lmw fd-fade">
+            <div className="fd-lm">
+              {[...CULTURE_ROW_1, ...CULTURE_ROW_1].map((photo, idx) => (
+                <CulturePhotoTile key={`${photo.id}-r1-${idx}`} photo={photo} />
+              ))}
+            </div>
+          </div>
+
+          <div className="fd-lmw fd-fade">
+            <div className="fd-lm2">
+              {[...CULTURE_ROW_2, ...CULTURE_ROW_2].map((photo, idx) => (
+                <CulturePhotoTile key={`${photo.id}-r2-${idx}`} photo={photo} />
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: 34 }}>
+            <button
+              type="button"
+              onClick={onOpenGallery}
+              className="fd-btn fd-btn-white"
+              style={{ minHeight: 54, padding: '0 26px', fontSize: 15.5 }}
+            >
+              See all photos →
             </button>
           </div>
         </div>

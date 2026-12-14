@@ -5,7 +5,7 @@ import { CaseStudiesRoad } from './components/CaseStudiesRoad';
 import { ContactPage } from './components/ContactPage';
 import { FaqAndBookingSection } from './components/FaqAndBookingSection';
 import { Footer } from './components/Footer';
-import { CustomCursor, FloatingWhatsApp, PageLoader } from './components/GlobalOverlays';
+import { FloatingWhatsApp, PageLoader } from './components/GlobalOverlays';
 import { HeroSection } from './components/HeroSection';
 import { ActiveModal, InteractiveModals } from './components/InteractiveModals';
 import { PageRoute } from './components/Navbar';
@@ -68,7 +68,6 @@ export default function App() {
   return (
     <>
       <PageLoader />
-      <CustomCursor />
       <FloatingWhatsApp onBookClick={openBooking} />
 
       <main>
@@ -125,7 +124,7 @@ export default function App() {
 
             <ServicesSection onSelectService={(item) => setModal({ type: 'service', item })} />
 
-            <TeamSection onOpenGallery={() => setModal({ type: 'gallery' })} />
+            <TeamSection />
 
             <TestimonialsSection />
 

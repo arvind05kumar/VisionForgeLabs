@@ -1,13 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CULTURE_ROW_1, CULTURE_ROW_2, TEAM_MEMBERS } from '../data/agencyData';
+import { TEAM_MEMBERS } from '../data/agencyData';
 import { useScrollReveal } from '../hooks/useReveal';
-import { CulturePhotoTile, TeamAvatarSvg } from './VisualArt';
+import { TeamAvatarSvg } from './VisualArt';
 
-interface TeamSectionProps {
-  onOpenGallery: () => void;
-}
-
-export function TeamSection({ onOpenGallery }: TeamSectionProps) {
+export function TeamSection() {
   const { ref, shown } = useScrollReveal();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const pausedRef = useRef(false);
@@ -254,45 +250,6 @@ export function TeamSection({ onOpenGallery }: TeamSectionProps) {
             aria-label="Scroll team right"
           >
             →
-          </button>
-        </div>
-      </div>
-
-      {/* Team Behind The Wonders Dual Marquee */}
-      <div className="fd-culture-wrap">
-        <div className="fd-wrap" style={{ textAlign: 'center', marginBottom: 24 }}>
-          <div className="fd-serif" style={{ fontSize: 36, color: 'var(--ink)' }}>
-            Team behind the wonders
-          </div>
-          <p style={{ margin: '6px 0 0', color: 'var(--ink-3)', fontSize: 15.5 }}>
-            Festivals, birthdays, cricket — and a lot of launches.
-          </p>
-        </div>
-
-        <div className="fd-lmw fd-fade">
-          <div className="fd-lm">
-            {[...CULTURE_ROW_1, ...CULTURE_ROW_1].map((photo, idx) => (
-              <CulturePhotoTile key={`${photo.id}-r1-${idx}`} photo={photo} />
-            ))}
-          </div>
-        </div>
-
-        <div className="fd-lmw fd-fade">
-          <div className="fd-lm2">
-            {[...CULTURE_ROW_2, ...CULTURE_ROW_2].map((photo, idx) => (
-              <CulturePhotoTile key={`${photo.id}-r2-${idx}`} photo={photo} />
-            ))}
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 34 }}>
-          <button
-            type="button"
-            onClick={onOpenGallery}
-            className="fd-btn fd-btn-white"
-            style={{ minHeight: 54, padding: '0 26px', fontSize: 15.5 }}
-          >
-            See all photos →
           </button>
         </div>
       </div>
