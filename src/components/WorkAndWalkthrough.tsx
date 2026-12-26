@@ -324,6 +324,7 @@ export function WorkAndWalkthrough({
                 href={currentItem.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Visit ${currentItem.name} live site`}
                 style={{
                   fontWeight: 700,
                   color: 'var(--green-ink)',

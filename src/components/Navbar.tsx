@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { AppRouteKey } from '../data/seoMeta';
 import { BrandLogo } from './Icons';
 
-export type PageRoute = 'home' | 'works' | 'about' | 'contact';
+export type PageRoute = AppRouteKey;
 
 interface NavbarProps {
   currentRoute: PageRoute;

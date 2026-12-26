@@ -19,16 +19,16 @@ export function HeroSection({
   onNavigateContact,
 }: HeroSectionProps) {
   const line1Words = [
-    { text: 'BUILD', delay: '1.60s', green: false },
-    { text: 'YOUR', delay: '1.68s', green: false },
-    { text: 'STARTUP', delay: '1.76s', green: true },
+    { text: 'BUILD', delay: '0.58s', green: false },
+    { text: 'YOUR', delay: '0.64s', green: false },
+    { text: 'STARTUP', delay: '0.70s', green: true },
   ];
 
   const line2Words = [
-    { text: 'WITH', delay: '1.84s', green: false },
-    { text: 'VISION', delay: '1.90s', green: false },
-    { text: 'FORGE', delay: '1.96s', green: false },
-    { text: 'LABS', delay: '2.02s', green: false },
+    { text: 'WITH', delay: '0.76s', green: false },
+    { text: 'VISION', delay: '0.81s', green: false },
+    { text: 'FORGE', delay: '0.86s', green: false },
+    { text: 'LABS', delay: '0.91s', green: false },
   ];
 
   return (
@@ -91,8 +91,12 @@ export function HeroSection({
 
           <div className="fd-arch">
             <img
-              src="/images/people cutout.png"
+              src="/images/founders-cutout.webp"
               alt="Arvind Kumar and Pranay Kumar, Founder and Co-founder of Vision Forge Labs"
+              width={960}
+              height={768}
+              decoding="async"
+              fetchPriority="high"
             />
           </div>
 

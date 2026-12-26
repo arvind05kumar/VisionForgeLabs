@@ -134,7 +134,7 @@ img, svg {
   align-items: center;
   justify-content: center;
   gap: 24px;
-  animation: fdLoadOut 0.8s cubic-bezier(0.75, 0, 0.2, 1) 1.25s forwards;
+  animation: fdLoadOut 0.5s cubic-bezier(0.75, 0, 0.2, 1) 0.5s forwards;
   pointer-events: all;
 }
 
@@ -144,7 +144,7 @@ img, svg {
 
 .fd-loader-word {
   clip-path: inset(0 100% 0 0);
-  animation: fdClip 0.8s var(--ease-out) 0.12s forwards;
+  animation: fdClip 0.42s var(--ease-out) 0.04s forwards;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -165,7 +165,7 @@ img, svg {
   background: linear-gradient(90deg, #4AB6F7, #0160FB);
   transform-origin: left center;
   transform: scaleX(0);
-  animation: fdBar 1.1s var(--ease-out) 0.08s forwards;
+  animation: fdBar 0.46s var(--ease-out) 0.02s forwards;
 }
 
 @keyframes fdClip {
@@ -458,7 +458,7 @@ img, svg {
   margin: 0 auto;
   opacity: 0;
   transform: translateY(-16px);
-  animation: fdFadeDown 0.7s var(--ease-out) 1.45s forwards;
+  animation: fdFadeDown 0.55s var(--ease-out) 0.52s forwards;
 }
 
 @keyframes fdFadeDown {
@@ -533,7 +533,7 @@ img, svg {
   box-shadow: 0 8px 20px rgba(1, 96, 251, 0.08);
   opacity: 0;
   transform: translateY(14px);
-  animation: fdFadeUp 0.65s var(--ease-out) 1.5s forwards;
+  animation: fdFadeUp 0.55s var(--ease-out) 0.54s forwards;
 }
 
 .fd-hero-h1 {
@@ -577,7 +577,7 @@ img, svg {
   margin: 0;
   opacity: 0;
   transform: translateY(16px);
-  animation: fdFadeUp 0.7s var(--ease-out) 2.1s forwards;
+  animation: fdFadeUp 0.55s var(--ease-out) 0.82s forwards;
 }
 
 @keyframes fdFadeUp {
@@ -589,8 +589,8 @@ img, svg {
   width: min(560px, 92%);
   margin-top: 8px;
   opacity: 0;
-  transform: translateY(26px) scale(0.96);
-  animation: fdArchIn 0.85s var(--ease-out) 2.15s forwards;
+  transform: translateY(20px) scale(0.97);
+  animation: fdArchIn 0.65s var(--ease-out) 0.78s forwards;
 }
 
 @keyframes fdArchIn {
@@ -660,7 +660,7 @@ img, svg {
   margin-top: -42px;
   z-index: 5;
   opacity: 0;
-  animation: fdFadeUp 0.65s var(--ease-out) 2.28s forwards;
+  animation: fdFadeUp 0.55s var(--ease-out) 0.92s forwards;
 }
 
 .fd-hero-cta {

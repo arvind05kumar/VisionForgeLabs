@@ -6,7 +6,7 @@ export function PageLoader() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const t = window.setTimeout(() => setDone(true), 2100);
+    const t = window.setTimeout(() => setDone(true), 1050);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -18,6 +18,8 @@ export function PageLoader() {
         <img
           src="/images/vision-forge-logo.png"
           alt="Vision Forge Labs"
+          width={593}
+          height={201}
           style={{ width: 'min(340px, 74vw)', height: 'auto', objectFit: 'contain' }}
         />
       </div>

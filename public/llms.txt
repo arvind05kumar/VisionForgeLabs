@@ -1,0 +1,26 @@
+# Vision Forge Labs
+
+> Product engineering, brand design, AI & LLM systems, and growth agency helping ambitious founders design, build, and scale category-defining startups.
+
+- **Website:** https://visionforgelabs.in/
+- **Founders:** Arvind Kumar (Founder) & Pranay Kumar (Co-founder)
+- **Headquarters:** Sector 17, Chandigarh 160017, India
+- **Hours:** Daily, 9:00 AM – 10:00 PM IST
+- **Email:** hello@visionforgelabs.in
+- **Phone / WhatsApp:** +91 95013 03799
+
+## Core Services
+- **Website Development:** Custom Next.js, React, and high-converting D2C storefronts built for sub-second speed.
+- **App Development:** Cross-platform iOS & Android mobile apps engineered from zero to App Store & Play Store launch.
+- **App Marketing:** App Store Optimization (ASO), launch creatives, and lifecycle retention loops.
+- **SEO + AEO:** Technical SEO, Core Web Vitals, schema markup, and Answer Engine Optimization for Google, ChatGPT, and Perplexity.
+- **AI & LLM Development:** Production RAG copilots, multi-agent workflows, and voice booking agents.
+
+## Key Pages
+- [Home](https://visionforgelabs.in/): Agency overview, shipped work showcase, 6-stage build process (Discover, Strategize, Design, Build, Launch, Grow), services, testimonials, and FAQs.
+- [Works](https://visionforgelabs.in/works): Shipped websites, apps, AI platforms, and flagship founder case studies.
+- [About Us](https://visionforgelabs.in/about): Studio story, leadership team, engineering principles, and builder squad.
+- [Contact](https://visionforgelabs.in/contact): Direct project enquiry form, Chandigarh studio details, and discovery call booking.
+- [Privacy Policy](https://visionforgelabs.in/privacy-policy)
+- [Terms & Conditions](https://visionforgelabs.in/terms-of-service)
+- [IP Protection](https://visionforgelabs.in/ip-protection)

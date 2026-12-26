@@ -220,7 +220,7 @@ export function TeamSection() {
 
                       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
                         <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink-2)' }}>
-                          visionforgelabs.com
+                          visionforgelabs.in
                         </span>
                         <div className="fd-qr" aria-hidden="true" />
                       </div>

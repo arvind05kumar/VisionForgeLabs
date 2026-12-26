@@ -134,6 +134,10 @@ export function AboutPage({
               <img
                 src="/images/about-team.jpg"
                 alt="Vision Forge Labs team together"
+                width={1024}
+                height={681}
+                loading="lazy"
+                decoding="async"
                 style={{
                   width: '100%',
                   aspectRatio: '3 / 2',
@@ -222,8 +226,12 @@ export function AboutPage({
 
               <div className="fd-arch">
                 <img
-                  src="/images/people cutout.png"
+                  src="/images/founders-cutout.webp"
                   alt="Arvind Kumar and Pranay Kumar, Founder and Co-founder of Vision Forge Labs"
+                  width={960}
+                  height={768}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -452,7 +460,7 @@ export function AboutPage({
                           {member.tenure}
                         </span>
                         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-                          <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink-2)' }}>visionforgelabs.com</span>
+                          <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink-2)' }}>visionforgelabs.in</span>
                           <div className="fd-qr" aria-hidden="true" />
                         </div>
                       </div>

@@ -448,8 +448,12 @@ export function CulturePhotoTile({ photo }: { photo: CulturePhoto }) {
     <figure className={`fd-lf ${photo.shape}`}>
       {photo.useRealPhoto ? (
         <img
-          src="/images/studio-team.jpg"
+          src="/images/studio-team.webp"
           alt={photo.caption}
+          width={960}
+          height={640}
+          loading="lazy"
+          decoding="async"
           onError={(e) => {
             (e.currentTarget as HTMLImageElement).style.display = 'none';
           }}

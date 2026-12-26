@@ -179,6 +179,7 @@ export function WorksPage({
                           href={item.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`Visit ${item.name} live site`}
                           onClick={(e) => e.stopPropagation()}
                           style={{
                             fontSize: 13,

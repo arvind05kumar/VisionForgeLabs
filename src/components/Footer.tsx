@@ -9,6 +9,7 @@ interface FooterProps {
   onNavigateWorks: () => void;
   onNavigateAbout: () => void;
   onNavigateContact: () => void;
+  onNavigateLegal: (kind: 'privacy' | 'terms' | 'ip') => void;
 }
 
 export function Footer({
@@ -17,6 +18,7 @@ export function Footer({
   onNavigateWorks,
   onNavigateAbout,
   onNavigateContact,
+  onNavigateLegal,
 }: FooterProps) {
   const { ref, shown } = useScrollReveal();
 
@@ -214,9 +216,39 @@ export function Footer({
                 Legal
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 15, fontWeight: 600 }}>
-                <a href="#top" className="fd-nl" style={{ width: 'fit-content' }}>Privacy Policy</a>
-                <a href="#top" className="fd-nl" style={{ width: 'fit-content' }}>Terms of Service</a>
-                <a href="#top" className="fd-nl" style={{ width: 'fit-content' }}>IP Protection</a>
+                <a
+                  href="/privacy-policy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateLegal('privacy');
+                  }}
+                  className="fd-nl"
+                  style={{ width: 'fit-content' }}
+                >
+                  Privacy Policy
+                </a>
+                <a
+                  href="/terms-of-service"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateLegal('terms');
+                  }}
+                  className="fd-nl"
+                  style={{ width: 'fit-content' }}
+                >
+                  Terms &amp; Conditions
+                </a>
+                <a
+                  href="/ip-protection"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateLegal('ip');
+                  }}
+                  className="fd-nl"
+                  style={{ width: 'fit-content' }}
+                >
+                  IP Protection
+                </a>
               </div>
             </div>
           </div>
