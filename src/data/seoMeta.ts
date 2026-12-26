@@ -20,27 +20,27 @@ export interface RouteMeta {
 export const ROUTE_META: Record<AppRouteKey, RouteMeta> = {
   home: {
     path: '/',
-    title: 'Vision Forge Labs — Product Engineering, Web, App & AI Startup Agency',
+    title: 'Vision Forge Labs — Best Digital Marketing Company | Web, App & AI',
     description:
-      'Vision Forge Labs helps ambitious founders design, build, and scale custom websites, mobile apps, SEO + AEO growth, and AI products from Sector 17, Chandigarh.',
+      'Looking for the best digital marketing company and startup agency? Vision Forge Labs delivers SEO, AEO, app marketing, custom websites, mobile apps, and AI products from Sector 17, Chandigarh.',
   },
   works: {
     path: '/works',
-    title: 'Works & Case Studies — Vision Forge Labs',
+    title: 'Works & Case Studies — Best Digital Marketing & Web Agency | Vision Forge Labs',
     description:
-      'Explore live websites, mobile apps, AI SaaS products, and founder case studies shipped by Vision Forge Labs.',
+      'Explore high-converting websites, mobile apps, AI SaaS products, and digital marketing case studies shipped by Vision Forge Labs.',
   },
   about: {
     path: '/about',
-    title: 'About Us — Vision Forge Labs | Founders Arvind Kumar & Pranay Kumar',
+    title: 'About Vision Forge Labs — Best Digital Marketing, Web & AI Agency in India',
     description:
-      'Meet Vision Forge Labs — led by Arvind Kumar and Pranay Kumar in Sector 17, Chandigarh. 14 builders shipping design-led web, app, and AI products.',
+      'Meet Vision Forge Labs — a leading digital marketing, SEO + AEO, web, mobile app, and AI engineering agency led by Arvind Kumar & Pranay Kumar in Chandigarh.',
   },
   contact: {
     path: '/contact',
-    title: 'Contact & Start a Project — Vision Forge Labs',
+    title: 'Contact Vision Forge Labs — Best Digital Marketing Company in Chandigarh',
     description:
-      'Start your website, mobile app, or AI product sprint with Vision Forge Labs. Located in Sector 17, Chandigarh · Open daily 9 AM – 10 PM IST.',
+      'Partner with the best digital marketing, SEO + AEO, web, app, and AI agency. Visit Vision Forge Labs in Sector 17, Chandigarh · Open daily 9 AM – 10 PM IST.',
   },
   privacy: {
     path: '/privacy-policy',
@@ -74,7 +74,7 @@ export function buildStructuredDataJsonLd(): string {
       email: 'hello@visionforgelabs.in',
       telephone: '+91-95013-03799',
       description:
-        'Product engineering, brand design, SEO + AEO, mobile app, and AI & LLM development agency for startups.',
+        'Best digital marketing company and startup product agency for SEO, AEO, app marketing, custom websites, mobile apps, and AI & LLM development.',
       founders: [
         { '@type': 'Person', name: 'Arvind Kumar', jobTitle: 'Founder' },
         { '@type': 'Person', name: 'Pranay Kumar', jobTitle: 'Co-founder' },
